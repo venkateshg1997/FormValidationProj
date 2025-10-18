@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Registration Form</title>
+  <style>
+    body {
+
+      padding: 20px;
+      max-width: 400px;
+      margin: auto;
+    }
+    input {
+      display: block;
+      width: 100%;
+      padding: 8px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .error {
+      color: red;
+      font-size: 0.9em;
+      margin-top: -8px;
+      margin-bottom: 8px;
+    }
+    button {
+      padding: 10px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:disabled {
+      background-color: #aaa;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Registration Form</h2>
+<form id="registerForm">
+<label>Name:</label>
+<input type="text" id="name">
+<div class="error" id="nameError"></div>
+<label>Email:</label>
+<input type="emailInput"  id="email">
+<div class="error" id="emailError"></div>
+<label>Password:</label>
+<input type="password"  id="password">
+<div class="error" id="passwordError"></div>
+
+<button id="submitBtn"  type="submit" disabled>Submit</button>
+</form>
+
+
+<script>
+
+    var nameInput=document.getElementById("name")
+    var emailInput=document.getElementById("email")
+    var passwordInput=document.getElementById("password")
+    var nameError=document.getElementById("nameError")
+    var emailError=document.getElementById("emailError")
+    var passwordError=document.getElementById("passwordError")
+	var submitBtn= document.getElementById("submitBtn")
+    
+        
+    
+function validateForm(){
+  let isValid = true;
+
+  if(nameInput.value.trim() === ''){
+    nameError.textContent = "Please Enter your Name";
+    isValid = false;
+  } else {
+    nameError.textContent = '';
+  }
+
+  let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  
+  if (!emailPattern.test(emailInput.value)){
+    emailError.textContent = "Please Enter the Valid Gmail ID";
+    isValid = false;
+  } else {
+    emailError.textContent = '';
+  }
+
+  if(passwordInput.value.length < 6){
+    passwordError.textContent = "Password Field minimum character of 6 Length";
+    isValid = false;
+  } else {
+    passwordError.textContent = '';
+  }
+
+  submitBtn.disabled = !isValid;
+}
+
+        nameInput.addEventListener('input',validateForm);
+        emailInput.addEventListener('input',validateForm);
+        passwordInput.addEventListener('input',validateForm);
+
+      document.getElementById("registerForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        
+        alert("Successfully Submitted");
+         
+        });
+        
+    
+
+
+</script>
+</body>
+</html>
